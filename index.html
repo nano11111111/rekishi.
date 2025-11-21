@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沿革と時代の歩み | 公益社団法人 日本栄養士会 (非公式再現)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+        
+        /* 中央ライン */
+        .center-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e5e7eb;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        
+        /* モバイル用の調整 */
+        @media (max-width: 768px) {
+            .center-line {
+                display: none;
+            }
+            .timeline-row {
+                flex-direction: column;
+                gap: 1rem !important;
+                margin-bottom: 3rem;
+                border-left: 2px solid #e5e7eb;
+                padding-left: 1.5rem;
+                margin-left: 1rem;
+            }
+            .year-badge {
+                margin-bottom: 0.5rem;
+                display: inline-block;
+                width: auto !important;
+                min-width: 120px;
+            }
+            .content-col {
+                width: 100% !important;
+                text-align: left !important;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /* フィルタボタンのアクティブスタイル */
+        .filter-btn.active {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 md:py-4">
+            <div class="flex justify-between items-center mb-2 md:mb-0">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-scale-balanced text-2xl text-emerald-300"></i>
+                    <div>
+                        <h1 class="text-lg md:text-xl font-bold tracking-wide leading-tight">日本栄養士会と時代の歩み</h1>
+                        <p class="text-xs text-emerald-200">History & Social Background</p>
+                    </div>
+                </div>
+                
+                <!-- PC Nav (Hidden on Mobile, handled below for better UX) -->
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-1 lg:space-x-2 text-xs lg:text-sm font-medium">
+                        <li><button onclick="filterEra('all')" class="filter-btn active px-3 py-2 transition hover:bg-white/10 rounded-full" data-filter="all">すべて</button></li>
+                        <li><button onclick="filterEra('era-1')" class="filter-btn px-3 py-2 transition hover:bg-white/10 rounded-full" data-filter="era-1">戦前・戦中・終戦</button></li>
+                        <li><button onclick="filterEra('era-2')" class="filter-btn px-3 py-2 transition hover:bg-white/10 rounded-full" data-filter="era-2">戦後復興・主権回復</button></li>
+                        <li><button onclick="filterEra('era-3')" class="filter-btn px-3 py-2 transition hover:bg-white/10 rounded-full" data-filter="era-3">高度経済成長・国際化</button></li>
+                        <li><button onclick="filterEra('era-4')" class="filter-btn px-3 py-2 transition hover:bg-white/10 rounded-full" data-filter="era-4">飽食と少子高齢化</button></li>
+                        <li><button onclick="filterEra('era-5')" class="filter-btn px-3 py-2 transition hover:bg-white/10 rounded-full" data-filter="era-5">震災・令和・SDGs</button></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Mobile Nav (Horizontal Scroll) -->
+            <nav class="md:hidden overflow-x-auto pb-2 -mx-4 px-4 no-scrollbar">
+                <ul class="flex space-x-2 text-sm font-medium whitespace-nowrap">
+                    <li><button onclick="filterEra('all')" class="filter-btn active px-4 py-2 transition hover:bg-white/10 rounded-full border border-white/20" data-filter="all">すべて</button></li>
+                    <li><button onclick="filterEra('era-1')" class="filter-btn px-4 py-2 transition hover:bg-white/10 rounded-full border border-white/20" data-filter="era-1">戦前・戦中・終戦</button></li>
+                    <li><button onclick="filterEra('era-2')" class="filter-btn px-4 py-2 transition hover:bg-white/10 rounded-full border border-white/20" data-filter="era-2">戦後復興・主権回復</button></li>
+                    <li><button onclick="filterEra('era-3')" class="filter-btn px-4 py-2 transition hover:bg-white/10 rounded-full border border-white/20" data-filter="era-3">高度経済成長・国際化</button></li>
+                    <li><button onclick="filterEra('era-4')" class="filter-btn px-4 py-2 transition hover:bg-white/10 rounded-full border border-white/20" data-filter="era-4">飽食と少子高齢化</button></li>
+                    <li><button onclick="filterEra('era-5')" class="filter-btn px-4 py-2 transition hover:bg-white/10 rounded-full border border-white/20" data-filter="era-5">震災・令和・SDGs</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="bg-white py-12 md:py-16 border-b relative overflow-hidden" id="hero-section">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-2xl md:text-4xl font-bold mb-6 text-gray-900">栄養士の歴史は、<br class="md:hidden">日本の歴史と共に</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto leading-relaxed text-sm md:text-base">
+                上部のメニューをタップすると、特定の時代を絞り込んで表示できます。<br>
+                時代の変化、社会の要請に応えながら発展してきた栄養士の活動を、歴史的背景と共にご覧ください。
+            </p>
+            
+            <div class="flex justify-center gap-8 mt-10 text-sm font-bold">
+                <div class="flex items-center">
+                    <span class="w-3 h-3 bg-emerald-800 rounded-full mr-2"></span>
+                    <span>日本栄養士会の出来事</span>
+                </div>
+                <div class="flex items-center">
+                    <span class="w-3 h-3 bg-slate-800 rounded-full mr-2"></span>
+                    <span>日本の主な出来事</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Timeline -->
+    <main class="container mx-auto px-4 py-8 md:py-12 min-h-[600px]">
+
+        <!-- Era 1 -->
+        <section id="era-1" class="era-section mb-24 transition-all duration-500">
+            <div class="flex justify-center mb-12 md:mb-16 sticky top-32 md:top-20 z-30 pointer-events-none">
+                <span class="bg-emerald-100 text-emerald-800 px-8 py-2 rounded-full font-bold shadow-md border border-emerald-200 backdrop-blur-sm bg-opacity-90">
+                    大正 ～ 昭和20年
+                </span>
+            </div>
+            
+            <div class="relative">
+                <div class="center-line"></div>
+
+                <!-- Row 1926 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">3月15日</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">「栄養手」の誕生</h3>
+                        <p class="text-gray-600 text-sm">栄養学校第1回卒業生13名が「栄養手」として世に出る。日本における栄養士のルーツ。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1926<span class="text-xs font-normal block">大正15年/昭和元年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">昭和へ改元</h3>
+                        <p class="text-gray-500 text-sm">大正天皇崩御に伴い、元号が「昭和」に改められる。</p>
+                    </div>
+                </div>
+
+                <!-- Row 1945 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">5月21日</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">大日本栄養士会創立</h3>
+                        <p class="text-gray-600 text-sm">戦時下の食料事情悪化に伴い、栄養指導の統一を目的に設立。<br>同年8月の終戦に伴い「日本栄養士会」と改称。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1945<span class="text-xs font-normal block">昭和20年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">終戦・食糧難</h3>
+                        <p class="text-gray-500 text-sm">第二次世界大戦終結。深刻な食糧不足により、国民の栄養状態が悪化。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Era 2 -->
+        <section id="era-2" class="era-section mb-24 transition-all duration-500">
+            <div class="flex justify-center mb-12 md:mb-16 sticky top-32 md:top-20 z-30 pointer-events-none">
+                <span class="bg-emerald-100 text-emerald-800 px-8 py-2 rounded-full font-bold shadow-md border border-emerald-200 backdrop-blur-sm bg-opacity-90">
+                    昭和20年 ～ 30年
+                </span>
+            </div>
+            
+            <div class="relative">
+                <div class="center-line"></div>
+
+                <!-- Row 1947 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">12月29日</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">栄養士法公布</h3>
+                        <p class="text-gray-600 text-sm">栄養士の定義と業務が法的に定められる。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1947<span class="text-xs font-normal block">昭和22年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">日本国憲法施行</h3>
+                        <p class="text-gray-500 text-sm">学校給食が開始される（都市部の児童対象、ララ物資などの支援）。</p>
+                    </div>
+                </div>
+
+                <!-- Row 1952 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">7月31日</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">栄養改善法公布</h3>
+                        <p class="text-gray-600 text-sm">議員立法により成立。栄養行政の中核法となる。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1952<span class="text-xs font-normal block">昭和27年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">主権回復</h3>
+                        <p class="text-gray-500 text-sm">サンフランシスコ平和条約発効。</p>
+                    </div>
+                </div>
+
+                <!-- Row 1954 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">7月</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">キッチンカー指導開始</h3>
+                        <p class="text-gray-600 text-sm">「動く台所」として栄養バランスの取れた食事を普及。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1954<span class="text-xs font-normal block">昭和29年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">高度経済成長の足音</h3>
+                        <p class="text-gray-500 text-sm">神武景気始まる。学校給食法制定。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Era 3 -->
+        <section id="era-3" class="era-section mb-24 transition-all duration-500">
+            <div class="flex justify-center mb-12 md:mb-16 sticky top-32 md:top-20 z-30 pointer-events-none">
+                <span class="bg-emerald-100 text-emerald-800 px-8 py-2 rounded-full font-bold shadow-md border border-emerald-200 backdrop-blur-sm bg-opacity-90">
+                    昭和30年 ～ 50年
+                </span>
+            </div>
+            
+            <div class="relative">
+                <div class="center-line"></div>
+
+                <!-- Row 1959 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">11月13日</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">社団法人許可</h3>
+                        <p class="text-gray-600 text-sm">組織体制を強化。国際栄養士連盟への加盟準備なども進む。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1959<span class="text-xs font-normal block">昭和34年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">岩戸景気・ミッチー・ブーム</h3>
+                        <p class="text-gray-500 text-sm">皇太子ご成婚。テレビの普及が加速。</p>
+                    </div>
+                </div>
+
+                <!-- Row 1962-64 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">1962年</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">管理栄養士制度の創設</h3>
+                        <p class="text-gray-600 text-sm">より高度で複雑な栄養指導に対応するため、登録制の管理栄養士が誕生。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1964<span class="text-xs font-normal block">昭和39年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">東京オリンピック開催</h3>
+                        <p class="text-gray-500 text-sm">東海道新幹線開業。日本の国際化が進み、食の欧米化が加速する。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Era 4 -->
+        <section id="era-4" class="era-section mb-24 transition-all duration-500">
+            <div class="flex justify-center mb-12 md:mb-16 sticky top-32 md:top-20 z-30 pointer-events-none">
+                <span class="bg-emerald-100 text-emerald-800 px-8 py-2 rounded-full font-bold shadow-md border border-emerald-200 backdrop-blur-sm bg-opacity-90">
+                    昭和50年 ～ 平成20年
+                </span>
+            </div>
+            
+            <div class="relative">
+                <div class="center-line"></div>
+
+                <!-- Row 1985 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">6月</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">管理栄養士国家試験導入</h3>
+                        <p class="text-gray-600 text-sm">資質向上のため、全面的な国家試験実施へと移行。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        1985<span class="text-xs font-normal block">昭和60年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">バブル前夜</h3>
+                        <p class="text-gray-500 text-sm">男女雇用機会均等法成立。飽食の時代へ。</p>
+                    </div>
+                </div>
+
+                <!-- Row 2003 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">5月1日</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">健康増進法施行</h3>
+                        <p class="text-gray-600 text-sm">栄養改善法を廃止し、生活習慣病対策を重視した新法へ。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        2003<span class="text-xs font-normal block">平成15年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">健康ブーム・SARS</h3>
+                        <p class="text-gray-500 text-sm">海外でのSARS流行により感染症対策への意識が高まる。メタボという言葉が広まり始める。</p>
+                    </div>
+                </div>
+
+                <!-- Row 2005 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">4月・6月</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">栄養教諭・食育基本法</h3>
+                        <p class="text-gray-600 text-sm">学校での食育を推進する栄養教諭が誕生。食育が国家運動へ。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        2005<span class="text-xs font-normal block">平成17年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">人口減少社会へ</h3>
+                        <p class="text-gray-500 text-sm">日本の総人口が減少に転じる。高齢化率が上昇。</p>
+                    </div>
+                </div>
+
+                <!-- Row 2008 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">4月</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">特定健診・特定保健指導</h3>
+                        <p class="text-gray-600 text-sm">「メタボ健診」開始。管理栄養士が生活習慣改善の指導役に。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        2008<span class="text-xs font-normal block">平成20年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">リーマン・ショック</h3>
+                        <p class="text-gray-500 text-sm">世界的な金融危機。iPhoneの日本発売(3G)によるスマホ時代の幕開け。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Era 5 -->
+        <section id="era-5" class="era-section mb-24 transition-all duration-500">
+            <div class="flex justify-center mb-12 md:mb-16 sticky top-32 md:top-20 z-30 pointer-events-none">
+                <span class="bg-emerald-100 text-emerald-800 px-8 py-2 rounded-full font-bold shadow-md border border-emerald-200 backdrop-blur-sm bg-opacity-90">
+                    平成20年 ～ 現在
+                </span>
+            </div>
+            
+            <div class="relative">
+                <div class="center-line"></div>
+
+                <!-- Row 2011 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">5月</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">JDA-DATの設立</h3>
+                        <p class="text-gray-600 text-sm">東日本大震災を受け、災害支援チーム（JDA-DAT）を組織化。被災地での栄養支援を行う。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        2011<span class="text-xs font-normal block">平成23年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">東日本大震災</h3>
+                        <p class="text-gray-500 text-sm">未曾有の被害。絆や助け合い、非常時の食の重要性が再認識される。</p>
+                    </div>
+                </div>
+
+                <!-- Row 2012 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">4月1日</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">公益社団法人へ移行</h3>
+                        <p class="text-gray-600 text-sm">内閣総理大臣より認定を受け、公益性を高めた組織へ。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        2012<span class="text-xs font-normal block">平成24年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">東京スカイツリー開業</h3>
+                        <p class="text-gray-500 text-sm">ロンドン五輪開催。アベノミクスによる経済対策が始まる。</p>
+                    </div>
+                </div>
+                
+                <!-- Row 2016 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">2016年</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">「栄養の日」制定</h3>
+                        <p class="text-gray-600 text-sm">8月4日を「栄養の日」に。国民運動として展開。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        2016<span class="text-xs font-normal block">平成28年</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">マイナンバー制度開始</h3>
+                        <p class="text-gray-500 text-sm">熊本地震発生。リオデジャネイロ五輪開催。</p>
+                    </div>
+                </div>
+
+                <!-- Row 2019 -->
+                <div class="timeline-row flex items-center justify-center gap-8 mb-16 fade-in-section relative">
+                    <div class="content-col flex-1 text-right">
+                        <span class="text-emerald-600 font-bold block mb-1 text-sm">現在</span>
+                        <h3 class="text-xl font-bold mb-2 text-emerald-800">持続可能な社会へ</h3>
+                        <p class="text-gray-600 text-sm">SDGsの観点からも、食と健康の専門職としての役割が拡大。</p>
+                    </div>
+                    <div class="year-badge flex-none w-32 bg-white border-2 border-gray-300 text-gray-700 font-bold rounded px-3 py-1 z-10 shadow-sm text-sm text-center">
+                        2019～<span class="text-xs font-normal block">令和元年～</span>
+                    </div>
+                    <div class="content-col flex-1 text-left">
+                        <h3 class="text-lg font-bold mb-1 text-slate-800">令和への改元</h3>
+                        <p class="text-gray-500 text-sm">消費税10%へ。コロナ禍を経て、健康意識やライフスタイルが大きく変容。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-10">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-6">
+                <i class="fa-solid fa-leaf text-2xl text-emerald-500 mr-2"></i>
+                <span class="text-xl font-bold text-white">日本栄養士会</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-4">
+                このサイトは以下のURLの情報を基に、日本の歴史的背景を追加して構成されたサンプルサイトです。<br>
+                出典: <a href="https://www.dietitian.or.jp/about/history/" target="_blank" class="text-emerald-500 hover:underline">日本栄養士会 沿革</a>
+            </p>
+            <p class="text-xs text-gray-600">&copy; Japan Dietetic Association History Replica.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filter Logic
+        function filterEra(eraId) {
+            const sections = document.querySelectorAll('.era-section');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Reset scroll only if navigating to specific era (optional UX choice)
+            if (eraId !== 'all') {
+                document.getElementById('hero-section').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Toggle Sections
+            sections.forEach(section => {
+                if (eraId === 'all' || section.id === eraId) {
+                    section.style.display = 'block';
+                    // Short delay to allow display:block to apply before opacity transition
+                    setTimeout(() => {
+                        section.style.opacity = '1';
+                        section.style.transform = 'none';
+                    }, 10);
+                } else {
+                    section.style.opacity = '0';
+                    section.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        section.style.display = 'none';
+                    }, 300); // Wait for transition
+                }
+            });
+
+            // Update Buttons
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === eraId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Scroll Animation Observer (Initial Load)
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
